@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedNova International Medical Center — многопрофильная клиника в Ташкенте</title>
+<meta name="description" content="MedNova — демонстрационный сайт вымышленной международной многопрофильной больницы в Ташкенте: отделения, врачи, диагностика, запись на прием.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<header id="nav">
+  <a href="#home" class="logo"><svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#1e88e5"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#fff"/></svg><span>Med<b>Nova</b></span></a>
+  <nav id="menu">
+    <a href="#about" data-i18n="nav_about">О нас</a>
+    <a href="#departments" data-i18n="nav_dep">Отделения</a>
+    <a href="#doctors" data-i18n="nav_doc">Врачи</a>
+    <a href="#gallery" data-i18n="nav_gal">Галерея</a>
+    <a href="#tech" data-i18n="nav_tech">Технологии</a>
+    <a href="#contacts" data-i18n="nav_con">Контакты</a>
+  </nav>
+  <div class="nav-right">
+    <select id="lang" aria-label="Язык"><option value="ru">RU</option><option value="en">EN</option><option value="uz">UZ</option></select>
+    <a class="btn small" href="#booking" data-i18n="book">Записаться на прием</a>
+    <button id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-in">
+    <span class="chip glass">🏥 MedNova International Medical Center</span>
+    <h1 data-i18n="h1">Ваше здоровье — наша главная ценность</h1>
+    <p data-i18n="sub">MedNova объединяет современные медицинские технологии, опытных специалистов и индивидуальный подход к каждому пациенту.</p>
+    <div class="cta">
+      <a class="btn" href="#booking" data-i18n="book">Записаться на прием</a>
+      <a class="btn ghost" href="#doctors" data-i18n="specs">Наши специалисты</a>
+    </div>
+    <div class="stats glass">
+      <div><b data-n="14">0</b><span data-i18n="s1">лет медицинского опыта</span></div>
+      <div><b data-n="500" data-plus="1">0</b><span data-i18n="s2">сотрудников</span></div>
+      <div><b data-n="25">0</b><span data-i18n="s3">медицинских направлений</span></div>
+      <div><b data-n="350">0</b><span data-i18n="s4">мест для пациентов</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="sec">
+  <div class="head reveal"><small>2012 — 2026</small><h2 data-i18n="t_about">История MedNova</h2>
+  <p>В 2012 году группа молодых врачей и исследователей основала MedNova в Ташкенте, чтобы объединить европейские стандарты, современные технологии и внимательное отношение к пациентам. Сегодня это современный многопрофильный медицинский центр.</p></div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<section id="departments" class="sec alt">
+  <div class="head reveal"><small>10 направлений</small><h2 data-i18n="t_dep">Медицинские отделения</h2></div>
+  <div class="grid" id="depGrid"></div>
+</section>
+
+<section id="doctors" class="sec">
+  <div class="head reveal"><small data-i18n="demo_names">Все имена и биографии вымышлены</small><h2 data-i18n="t_doc">Наши врачи</h2></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid docs" id="docGrid"></div>
+</section>
+
+<section id="gallery" class="sec alt">
+  <div class="head reveal"><small>MedNova</small><h2 data-i18n="t_gal">Фотогалерея больницы</h2></div>
+  <div class="gallery" id="galGrid"></div>
+</section>
+
+<section id="tech" class="sec">
+  <div class="head reveal"><small>Technology</small><h2 data-i18n="t_tech">Современные технологии</h2>
+  <p>Больница стремится использовать современные медицинские технологии для повышения качества диагностики и лечения.</p></div>
+  <div class="grid tech" id="techGrid"></div>
+</section>
+
+<section id="reviews" class="sec dark">
+  <div class="head reveal"><small>Демонстрационные отзывы — не реальные отзывы пациентов</small><h2 data-i18n="t_rev">Отзывы пациентов</h2></div>
+  <div class="slider glass"><div class="slide" id="slide"></div>
+    <div class="slider-ctl"><button id="prev" aria-label="Назад">←</button><div id="dots"></div><button id="next" aria-label="Вперед">→</button></div></div>
+</section>
+
+<section id="booking" class="sec">
+  <div class="head reveal"><small>Демо-форма</small><h2 data-i18n="t_book">Запись на прием</h2></div>
+  <form id="form" class="form card" novalidate>
+    <label>Имя пациента<input name="name" placeholder="Ваше имя"><em></em></label>
+    <label>Номер телефона<input name="phone" placeholder="+998 90 000 00 00"><em></em></label>
+    <label>Медицинское отделение<select name="dep"></select><em></em></label>
+    <label>Врач<select name="doc"></select><em></em></label>
+    <label>Желаемая дата<input type="date" name="date"><em></em></label>
+    <label class="full">Комментарий<textarea name="msg" rows="3" placeholder="Кратко опишите запрос"></textarea></label>
+    <button class="btn full" type="submit">Отправить заявку</button>
+    <p class="note full">Демонстрационная форма: данные никуда не отправляются, запись не подтверждается медицинским центром.</p>
+  </form>
+</section>
+
+<section id="contacts" class="sec alt">
+  <div class="head reveal"><small>Demo data</small><h2 data-i18n="t_con">Контакты</h2></div>
+  <div class="contacts">
+    <div class="card info">
+      <p>📍 <b>Адрес:</b> Ташкент, Узбекистан</p>
+      <p>📞 <b>Телефон:</b> <a href="tel:+998710000000">+998 71 000 00 00</a></p>
+      <p>✉️ <b>Email:</b> info@mednova.example</p>
+      <p>🕒 <b>Время работы:</b> круглосуточно</p>
+      <p class="note">Адрес и контакты вымышлены и приведены для демонстрации.</p>
+    </div>
+    <div class="map" aria-label="Стилизованная карта"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="park"></i><div class="pin">🏥<span>MedNova</span></div></div>
+  </div>
+</section>
+
+<footer>
+  <div><a href="#home" class="logo light"><span>Med<b>Nova</b></span></a><p>Вымышленная больница для учебного веб-проекта. Основана в 2012 году.</p></div>
+  <div><p>+998 71 000 00 00<br>info@mednova.example<br>Ташкент, Узбекистан</p></div>
+  <div><p>© 2026 MedNova. Демонстрационный сайт.<br>Материалы не являются медицинской консультацией.</p></div>
+</footer>
+
+<a class="sos" href="tel:+998710000000" title="Экстренная помощь">🚑 <span>Экстренная помощь</span></a>
+<a class="call" href="tel:+998710000000" aria-label="Быстрый звонок">📞</a>
+<button id="top" aria-label="Наверх">↑</button>
+<div id="lb" class="lb"><button id="lbx" aria-label="Закрыть">×</button><img alt=""></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
